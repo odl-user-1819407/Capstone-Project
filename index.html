@@ -5,87 +5,196 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Restaurant Menu</title>
   <style>
-    /* Basic CSS styling for aesthetics and responsiveness */
     body {
       font-family: Arial, sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #f4f4f4;
     }
-    header {
-      background: #ff6f61;
-      color: white;
+    .header {
       text-align: center;
-      padding: 1rem;
-    }
-    .container {
-      margin: 2rem auto;
-      max-width: 800px;
-    }
-    .category {
-      margin-bottom: 2rem;
-    }
-    .menu-header {
-      font-size: 1.5rem;
-      background: #ff6f61;
+      padding: 20px;
+      background-color: #4CAF50;
       color: white;
-      padding: 0.5rem;
+    }
+    .categories {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .categories button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    .categories button:hover {
+      background-color: #45a049;
+    }
+    .menu {
+      display: none;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    .menu.active {
+      display: block;
     }
     .menu-item {
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+    }
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+    .menu-item h4 {
+      margin: 0;
       display: flex;
       justify-content: space-between;
-      background: white;
-      margin: 0.5rem 0;
-      padding: 1rem;
-      border: 1px solid #ddd;
     }
-    .menu-item .details {
-      flex: 1;
-    }
-    .menu-item button {
-      background: #ff6f61;
-      color: white;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem 1rem;
-    }
-    .cart-container {
-      margin-top: 2rem;
-      background: white;
-      padding: 1rem;
-      border: 1px solid #ddd;
-    }
-    .cart-total {
-      font-weight: bold;
-      margin-top: 1rem;
-    }
-    .order-btn {
-      background: #66bb6a;
-      color: white;
-      border: none;
+    .cart {
+      position: fixed;
+      bottom: 0;
+      left: 0;
       width: 100%;
-      padding: 0.5rem 1rem;
+      background-color: #f9f9f9;
+      box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
+      padding: 10px;
+    }
+    .cart h3 {
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cart-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .cart-list li {
+      margin: 5px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .order {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .order button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
       cursor: pointer;
-      margin-top: 1rem;
+    }
+    .order button:hover {
+      background-color: #45a049;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Restaurant Menu</h1>
-  </header>
-  <main class="container">
-    <!-- Menu Categories -->
-    <div id="menu"></div>
 
-    <!-- Cart Section -->
-    <div id="cart" class="cart-container">
-      <h3>Your Order</h3>
-      <ul id="cart-items"></ul>
-      <p class="cart-total">Total: $<span id="total-price">0.00</span></p>
-      <button id="place-order" class="order-btn">Place Order</button>
-    </div>
-  </main>
-  <script src="app.js"></script>
+<div class="header">
+  <h1>Restaurant Menu</h1>
+</div>
+
+<div class="categories">
+  <button onclick="showMenu('appetizers')">Appetizers</button>
+  <button onclick="showMenu('main-courses')">Main Courses</button>
+  <button onclick="showMenu('desserts')">Desserts</button>
+  <button onclick="showMenu('beverages')">Beverages</button>
+</div>
+
+<div id="appetizers" class="menu">
+  <h2>Appetizers</h2>
+  <div class="menu-item">
+    <h4>Garlic Bread <span>$5.99</span></h4>
+    <button onclick="addToCart('Garlic Bread', 5.99)">Add to Cart</button>
+  </div>
+  <div class="menu-item">
+    <h4>Caesar Salad <span>$7.99</span></h4>
+    <button onclick="addToCart('Caesar Salad', 7.99)">Add to Cart</button>
+  </div>
+</div>
+
+<div id="main-courses" class="menu">
+  <h2>Main Courses</h2>
+  <div class="menu-item">
+    <h4>Grilled Chicken <span>$14.99</span></h4>
+    <button onclick="addToCart('Grilled Chicken', 14.99)">Add to Cart</button>
+  </div>
+  <div class="menu-item">
+    <h4>Spaghetti Bolognese <span>$12.99</span></h4>
+    <button onclick="addToCart('Spaghetti Bolognese', 12.99)">Add to Cart</button>
+  </div>
+</div>
+
+<div id="desserts" class="menu">
+  <h2>Desserts</h2>
+  <div class="menu-item">
+    <h4>Chocolate Lava Cake <span>$8.99</span></h4>
+    <button onclick="addToCart('Chocolate Lava Cake', 8.99)">Add to Cart</button>
+  </div>
+  <div class="menu-item">
+    <h4>Ice Cream Sundae <span>$6.99</span></h4>
+    <button onclick="addToCart('Ice Cream Sundae', 6.99)">Add to Cart</button>
+  </div>
+</div>
+
+<div id="beverages" class="menu">
+  <h2>Beverages</h2>
+  <div class="menu-item">
+    <h4>Iced Tea <span>$2.99</span></h4>
+    <button onclick="addToCart('Iced Tea', 2.99)">Add to Cart</button>
+  </div>
+  <div class="menu-item">
+    <h4>Orange Juice <span>$3.99</span></h4>
+    <button onclick="addToCart('Orange Juice', 3.99)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="cart">
+  <h3>Cart <span id="cart-total">$0.00</span></h3>
+  <ul class="cart-list" id="cart-list"></ul>
+  <div class="order">
+    <button onclick="placeOrder()">Place Order</button>
+  </div>
+</div>
+
+<script>
+  let cart = [];
+  let total = 0;
+
+  function showMenu(category) {
+    const menus = document.querySelectorAll('.menu');
+    menus.forEach(menu => menu.classList.remove('active'));
+    document.getElementById(category).classList.add('active');
+  }
+
+  function addToCart(item, price) {
+    cart.push({ item, price });
+    total += price;
+    renderCart();
+  }
+
+  function renderCart() {
+    const cartList = document.getElementById('cart-list');
+    const cartTotal = document.getElementById('cart-total');
+    cartList.innerHTML = '';
+    cart.forEach(cartItem => {
+      const li = document.createElement('li');
+      li.textContent = `${cartItem.item} - $${cartItem.price.toFixed(2)}`;
+      cartList.appendChild(li);
+    });
+    cartTotal.textContent = `$${total.toFixed(2)}`;
+  }
+
+  function placeOrder() {
+    alert('Order placed successfully!');
+    cart = [];
+    total = 0;
+    renderCart();
+  }
+</script>
+
 </body>
 </html>
