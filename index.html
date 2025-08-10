@@ -1,1 +1,91 @@
-[code]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu</title>
+  <style>
+    /* Basic CSS styling for aesthetics and responsiveness */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background: #ff6f61;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    .container {
+      margin: 2rem auto;
+      max-width: 800px;
+    }
+    .category {
+      margin-bottom: 2rem;
+    }
+    .menu-header {
+      font-size: 1.5rem;
+      background: #ff6f61;
+      color: white;
+      padding: 0.5rem;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      background: white;
+      margin: 0.5rem 0;
+      padding: 1rem;
+      border: 1px solid #ddd;
+    }
+    .menu-item .details {
+      flex: 1;
+    }
+    .menu-item button {
+      background: #ff6f61;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+    }
+    .cart-container {
+      margin-top: 2rem;
+      background: white;
+      padding: 1rem;
+      border: 1px solid #ddd;
+    }
+    .cart-total {
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+    .order-btn {
+      background: #66bb6a;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Restaurant Menu</h1>
+  </header>
+  <main class="container">
+    <!-- Menu Categories -->
+    <div id="menu"></div>
+
+    <!-- Cart Section -->
+    <div id="cart" class="cart-container">
+      <h3>Your Order</h3>
+      <ul id="cart-items"></ul>
+      <p class="cart-total">Total: $<span id="total-price">0.00</span></p>
+      <button id="place-order" class="order-btn">Place Order</button>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
