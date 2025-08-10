@@ -1,1 +1,139 @@
-[HTML code]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    #calculator {
+      width: 320px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    #result {
+      width: 100%;
+      height: 40px;
+      font-size: 1.5rem;
+      text-align: right;
+      margin-bottom: 20px;
+      padding: 5px 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .btn {
+      width: 60px;
+      height: 40px;
+      margin: 5px;
+      font-size: 1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-wide {
+      width: 135px;
+    }
+
+    .btn-operations {
+      background-color: #ff5722;
+    }
+
+    .btn-operations:hover {
+      background-color: #e64a19;
+    }
+
+    .row {
+      display: flex;
+      justify-content: center;
+    }
+
+    #scientific-mode {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="calculator">
+    <input type="text" id="result" readonly>
+    <div class="row">
+      <button class="btn" onclick="appendToResult('1')">1</button>
+      <button class="btn" onclick="appendToResult('2')">2</button>
+      <button class="btn" onclick="appendToResult('3')">3</button>
+      <button class="btn btn-operations" onclick="appendToResult('+')">+</button>
+    </div>
+    <div class="row">
+      <button class="btn" onclick="appendToResult('4')">4</button>
+      <button class="btn" onclick="appendToResult('5')">5</button>
+      <button class="btn" onclick="appendToResult('6')">6</button>
+      <button class="btn btn-operations" onclick="appendToResult('-')">-</button>
+    </div>
+    <div class="row">
+      <button class="btn" onclick="appendToResult('7')">7</button>
+      <button class="btn" onclick="appendToResult('8')">8</button>
+      <button class="btn" onclick="appendToResult('9')">9</button>
+      <button class="btn btn-operations" onclick="appendToResult('*')">*</button>
+    </div>
+    <div class="row">
+      <button class="btn" onclick="appendToResult('.')">.</button>
+      <button class="btn" onclick="appendToResult('0')">0</button>
+      <button class="btn" onclick="calculateResult()">=</button>
+      <button class="btn btn-operations" onclick="appendToResult('/')">/</button>
+    </div>
+    <div class="row">
+      <button class="btn btn-wide" onclick="clearResult()">Clear</button>
+    </div>
+    <div id="scientific-mode" class="row">
+      <button class="btn" onclick="appendToResult('Math.PI')">π</button>
+      <button class="btn" onclick="appendToResult('Math.sqrt(')">√</button>
+      <button class="btn" onclick="appendToResult('Math.sin(')">sin</button>
+      <button class="btn" onclick="appendToResult('Math.cos(')">cos</button>
+    </div>
+  </div>
+
+  <script>
+    function appendToResult(value) {
+      const resultField = document.getElementById("result");
+      resultField.value += value;
+    }
+
+    function clearResult() {
+      document.getElementById("result").value = "";
+    }
+
+    function calculateResult() {
+      try {
+        const resultField = document.getElementById("result");
+        const expression = resultField.value;
+        const result = eval(expression);
+        resultField.value = result;
+      } catch (error) {
+        alert("Invalid Expression");
+      }
+    }
+  </script>
+</body>
+</html>
